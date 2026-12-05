@@ -1,21 +1,30 @@
-status = {}
+robot = {"name": "Alpha", "battery": 78, "mode": "auto"}
+print(robot)
+print(robot["name"])
+robot["battery"] -= 5
+robot["speed"] = 0.4
+print(robot)
+print("keys:", list(robot.keys()))
+print("values:", list(robot.values()))
 
-status['name'] = 'Alpha'
-status['battery'] = 78.5
-status['docked'] = True
-print("Initial status:", status)
+robot = {"name": "Alpha", "battery": 78}
+print(robot.get("speed"))
+print(robot.get("speed", 0.0))
+print("speed" in robot)
 
-location = status.get('location', 'Unknown')
-print(f"Location: {location}")
+log = ["E2", "E7", "E2", "E1", "E7", "E2"]
+freq = {}
+for code in log:
+    freq[code] = freq.get(code, 0) + 1
+print(freq)
+for code in sorted(freq, key=freq.get, reverse=True):
+    print(f"{code} occurred {freq[code]} time(s)")
 
-status['battery'] = 65
-print(f"After update: {status}")
-
-sensor_readings = ['temp', 'humidity', 'temp', 'battery', 'humidity', 'temp']
-count = {}
-for reading in sensor_readings:
-    count[reading] = count.get(reading, 0) + 1
-
-print("Sensor reading counts:")
-for sensor, freq in count.items():
-    print(f"  {sensor}: {freq}")
+name = "shubham"
+letters = {}
+for ch in name:
+    letters[ch] = letters.get(ch, 0) + 1
+for ch, count in letters.items():
+    print(f"{ch} occurred {count} time(s)")
+most = max(letters, key=letters.get)
+print("most frequent letter:", most)

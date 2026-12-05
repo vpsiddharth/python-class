@@ -1,13 +1,25 @@
-location = (10, 20)
-x, y = location
-print(f"Location: ({x}, {y})")
+visited = {(0, 0), (0, 1)}
+visited.add((1, 1))
+visited.add((0, 0))
+print(visited)
+print("count:", len(visited))
+print("(1, 1) visited?", (1, 1) in visited)
+print("(9, 9) visited?", (9, 9) in visited)
 
-single = (42,)
-print(f"Single element tuple: {single}, type: {type(single)}")
+codes = ["E2", "E7", "E2", "E1", "E7"]
+print("raw:", codes)
+print("unique:", set(codes))
+print("unique count:", len(set(codes)))
 
-visited = [1, 2, 3, 2, 4, 1, 5]
-print(f"Visited (with duplicates): {visited}")
+position = (4.2, 7.8)
+print(position, type(position))
+x, y = position
+print("x =", x, "| y =", y)
+single = (5,)
+print(single, type(single))
 
-unique_visited = set(visited)
-print(f"Unique visited (as set): {unique_visited}")
-print(f"Unique visited (as sorted list): {sorted(unique_visited)}")
+path = set()
+for cell in [(0, 0), (0, 1), (0, 2), (0, 3), (0, 2), (1, 2), (1, 1), (1, 0)]:
+    path.add(cell)
+print("distinct cells visited:", len(path))
+print("(2, 2) visited?", (2, 2) in path)

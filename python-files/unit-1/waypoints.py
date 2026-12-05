@@ -1,16 +1,28 @@
-waypoints = [1, 2, 3]
+errors = ["E2", "E7"]
+print(errors)
+errors.append("E2")
+print("after append:", errors)
+errors.insert(0, "E1")
+print("after insert:", errors)
+errors.remove("E7")
+print("after remove:", errors)
 
-print("Original:", waypoints)
-print("Length:", len(waypoints))
+a = [1, 2, 3]
+b = a
+c = a[:]
+b.append(4)
+c.append(99)
+print("a =", a)
+print("b =", b)
+print("c =", c)
+print("b is a:", b is a, "| c is a:", c is a)
 
-waypoints.append(4)
-print("After append:", waypoints)
+readings = [10, -1, -1, 20, 30]
+readings = [r for r in readings if r != -1]
+print("cleaned:", readings)
 
-waypoints.insert(1, 1.5)
-print("After insert:", waypoints)
-
-waypoints.remove(1.5)
-print("After remove:", waypoints)
-
-numbers = [3, 1, 4, 1, 5]
-print("Sorted:", sorted(numbers))
+readings = [12, 45, 7, 61, 33]
+doubled = [r * 2 for r in readings]
+big = [r for r in readings if r > 30]
+print("doubled:", doubled)
+print("above 30:", big)
